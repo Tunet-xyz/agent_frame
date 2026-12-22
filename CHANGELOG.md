@@ -2,6 +2,11 @@
 
 ## Unreleased
 
+## v0.6.2 — 22 December 2026
+
+- Add a manual PyPI release workflow for the Python package. It tests the
+  installed wheel and checks that the matching Git tag points to its source.
+
 - Escape Terraform template syntax (`${` and `%{`) in the object keys of
   generated configuration, not only in values. Terraform evaluates object keys
   in JSON configuration as templates, so a `metadata` or `options` key passed to

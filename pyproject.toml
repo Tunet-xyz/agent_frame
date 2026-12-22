@@ -4,7 +4,7 @@ build-backend = "hatchling.build"
 
 [project]
 name = "AgentFrame"
-version = "0.6.1"
+version = "0.6.2"
 description = "AgentFrame: reusable AI agent definitions, Terraform modules and an MCP interface"
 readme = "README.md"
 requires-python = ">=3.11"

@@ -71,7 +71,7 @@ calling configuration and pass them explicitly:
 
 ```hcl
 module "assistant" {
-  source = "git::https://github.com/Tunet-xyz/agent_frame.git?ref=v0.6.1"
+  source = "git::https://github.com/Tunet-xyz/agent_frame.git?ref=v0.6.2"
   providers = {
     restapi = restapi
     claude  = claude
@@ -93,13 +93,13 @@ using only one platform, use the vendor entry point. They share the same
 | Entry point | Source suffix | Example | Provider required |
 | --- | --- | --- | --- |
 | Shared selector | repository root | [both](examples/both/main.tf) | `restapi`, `claude` |
-| OpenAI only | `//modules/openai?ref=v0.6.1` | [openai](examples/openai/main.tf) | `restapi` |
-| Claude only | `//modules/anthropic?ref=v0.6.1` | [anthropic](examples/anthropic/main.tf) | `claude` |
-| Mistral | `//modules/mistral?ref=v0.6.1` | [mistral](examples/mistral/main.tf) | `restapi` |
-| Gemini runtime | `//modules/gemini?ref=v0.6.1` | [gemini](examples/gemini/main.tf) | `google` |
-| Grok definition | `//modules/grok?ref=v0.6.1` | [grok](examples/grok/main.tf) | none |
-| Muse definition | `//modules/muse?ref=v0.6.1` | [muse](examples/muse/main.tf) | none |
-| Frontier definitions | `//modules/inference?ref=v0.6.1` | [frontier](examples/frontier/main.tf) | none |
+| OpenAI only | `//modules/openai?ref=v0.6.2` | [openai](examples/openai/main.tf) | `restapi` |
+| Claude only | `//modules/anthropic?ref=v0.6.2` | [anthropic](examples/anthropic/main.tf) | `claude` |
+| Mistral | `//modules/mistral?ref=v0.6.2` | [mistral](examples/mistral/main.tf) | `restapi` |
+| Gemini runtime | `//modules/gemini?ref=v0.6.2` | [gemini](examples/gemini/main.tf) | `google` |
+| Grok definition | `//modules/grok?ref=v0.6.2` | [grok](examples/grok/main.tf) | none |
+| Muse definition | `//modules/muse?ref=v0.6.2` | [muse](examples/muse/main.tf) | none |
+| Frontier definitions | `//modules/inference?ref=v0.6.2` | [frontier](examples/frontier/main.tf) | none |
 
 The vendor entry points use `options` for vendor settings; the shared selector
 uses `openai` or `anthropic`. Changing `vendor` destroys the old agent and creates
@@ -114,7 +114,7 @@ For example, Muse uses the same common inputs without a provider declaration:
 
 ```hcl
 module "muse" {
-  source = "git::https://github.com/Tunet-xyz/agent_frame.git//modules/muse?ref=v0.6.1"
+  source = "git::https://github.com/Tunet-xyz/agent_frame.git//modules/muse?ref=v0.6.2"
 
   name         = "Review assistant"
   model        = var.muse_model

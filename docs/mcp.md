@@ -3,7 +3,7 @@
 The AgentFrame `agent-frame-mcp` server makes the shared agent catalogue and
 Terraform definitions available to MCP clients. It uses the
 [official Python MCP SDK](https://github.com/modelcontextprotocol/python-sdk),
-pinned to 2.3.0, and communicates over local stdio. The package version is 0.6.1.
+pinned to 2.3.0, and communicates over local stdio. The package version is 0.6.2.
 
 ## Install and launch
 
@@ -23,8 +23,10 @@ definitions. Catalogue discovery and Terraform configuration generation work
 without Terraform. No vendor API keys, ADC, GitHub credentials or cloud account
 are needed to run the server or compile an inference definition.
 
-The package is MIT-licensed and has not been published to PyPI. Build a wheel with
-`uv build --wheel` if needed. The wheel includes a fixed whitelist of the
+Check [PyPI](https://pypi.org/project/AgentFrame/) for published versions.
+Once 0.6.2 is available, install with `python -m pip install AgentFrame==0.6.2`.
+You can also build the MIT-licensed wheel with `uv build --wheel`.
+The wheel includes a fixed list of the
 catalogue and provider-free Terraform source files. It runs without the original
 checkout; the consuming application still needs Terraform for compilation.
 
@@ -132,7 +134,7 @@ Call `render_terraform_configuration` with the same `spec` shape, for example
 `backend = "openai"`, `"anthropic"`, `"mistral"` or `"gemini"`. It returns a
 `configuration_json` string, the suggested filename, credential setup notes and
 the remote-lifecycle capability. Module sources are pinned to this release's
-`v0.6.1` tag.
+`v0.6.2` tag.
 
 OpenAI and Mistral configurations declare the locked REST provider and an
 ephemeral, sensitive `api_key` input; supply `TF_VAR_api_key` separately when
@@ -183,3 +185,17 @@ Terraform for all implemented backends using the repository's local provider
 mirror. Template-looking instructions are checked through an actual Terraform
 apply of a provider-free module. No remote resource is applied by these tests.
 The server ships no graphical UI; its user-facing flow is the MCP protocol.
+
+## Publishing the Python package
+
+The owner runs `publish.yaml` on the matching `v<version>` tag. The workflow
+also accepts `main` when it points to that tag. The server uses this tag in
+generated Terraform module sources. The build job checks the distributions,
+installs the wheel and runs the stdio tests before the owner reviews the
+`pypi` environment deployment.
+
+For the first release, configure a
+[pending PyPI publisher](https://docs.pypi.org/trusted-publishers/creating-a-project-through-oidc/)
+for `AgentFrame` with repository `Tunet-xyz/agent_frame`, workflow
+`publish.yaml` and environment `pypi`. The Python release leaves the separate
+container and Terraform Registry publication processes unchanged.
